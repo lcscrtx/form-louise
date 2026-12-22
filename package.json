@@ -1,0 +1,9 @@
+{
+  "name": "form-louise",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  }
+}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Candidaturas | Agência TSN</title>
+<meta name="theme-color" content="#FF6B17">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23FF6B17'/><circle cx='11' cy='13' r='2.4' fill='white'/><circle cx='21' cy='13' r='2.4' fill='white'/><path d='M9 19q7 8 14 0' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --laranja: #FF6B17; --laranja-claro: #FFCBA8; --creme: #EDE6DA; --creme-claro: #F8F4EC;
+  --erro: #B3210F; --marrom: #35190B; --marrom-medio: #5B331C; --marrom-suave: #77584A; --linha: #CBB7A8;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #fff; color: var(--marrom); font: 400 1rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+h1 { font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: .2em; }
+:is(a, button):focus-visible { outline: 3px solid var(--marrom); outline-offset: 2px; border-radius: .4rem; }
+.entrada { width: 100%; background: #fff; border: 1.5px solid var(--linha); border-radius: .75rem; padding: .7rem 1rem; }
+.entrada::placeholder { color: #866858; }
+.entrada:focus { outline: none; border-color: var(--marrom); box-shadow: 0 0 0 4px var(--laranja-claro); }
+.botao { border: 1.5px solid var(--linha); background: #fff; border-radius: 2rem; padding: .5rem 1.1rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; display: inline-block; }
+.botao:hover { border-color: var(--marrom); }
+.erro { color: var(--erro); font-weight: 500; }
+.erro:empty { display: none; }
+
+/* Entrada */
+.login { min-height: 100vh; min-height: 100dvh; background: var(--laranja); display: grid; place-content: center; justify-items: center; gap: 2rem; padding: 1.25rem; }
+.login img { width: 9rem; height: auto; }
+.login form { width: min(24rem, calc(100vw - 2.5rem)); background: #fff; border-radius: 1.5rem; padding: 2rem; display: grid; gap: .5rem; }
+.login h1 { font-size: 2rem; margin-bottom: 1rem; }
+.login label { font-weight: 600; }
+.login button { margin-top: .75rem; border: 0; border-radius: .9rem; background: var(--laranja); padding: .8rem; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+.login button:hover { background: #FF8236; }
+.login button:disabled { opacity: .65; cursor: progress; }
+
+/* Painel */
+.topo { background: var(--laranja); }
+.topo div { display: flex; align-items: center; gap: .75rem; padding-block: .9rem; }
+.topo img { width: 4.75rem; height: auto; margin-right: auto; }
+.topo .botao { border-color: transparent; }
+.topo .botao:hover { border-color: var(--marrom); }
+.largura { max-width: 76rem; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.cabeca { padding-block: 2.5rem 1.5rem; }
+.cabeca h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.cabeca p { margin-top: .6rem; color: var(--marrom-suave); }
+.filtros { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1.25rem; }
+.filtros .entrada { flex: 1 1 16rem; max-width: 26rem; }
+.troca { display: flex; background: var(--creme-claro); border-radius: 2rem; padding: .25rem; }
+.troca button { border: 0; background: none; border-radius: 2rem; padding: .5rem 1rem; font-weight: 600; cursor: pointer; }
+.troca button[aria-pressed="true"] { background: var(--marrom-medio); color: #fff; }
+
+.lista { list-style: none; border-top: 1.5px solid var(--linha); margin-bottom: 4rem; }
+.lista > li { border-bottom: 1.5px solid var(--linha); }
+.linha { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.6fr) minmax(0, 1.7fr) 8.5rem auto; gap: 1.25rem; align-items: center; padding: 1rem 0; }
+.nome { border: 0; background: none; padding: 0; text-align: left; font-weight: 700; font-size: 1.15rem; line-height: 1.25; cursor: pointer; overflow-wrap: anywhere; }
+.nome:hover { text-decoration: underline; text-underline-offset: .2em; }
+.nome::after { content: ""; display: inline-block; width: .45em; height: .45em; margin: 0 0 .15em .55em; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+.nome[aria-expanded="true"]::after { rotate: -135deg; margin-bottom: -.05em; }
+.sub { color: var(--marrom-suave); font-size: .925rem; overflow-wrap: anywhere; }
+.selo { display: inline-block; background: var(--laranja-claro); border-radius: 1rem; padding: .05rem .65rem; font-size: .85rem; font-weight: 600; margin-top: .3rem; }
+.data { font-variant-numeric: tabular-nums; }
+.detalhe { background: var(--creme-claro); border-radius: 1rem; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.1rem 2rem; }
+.detalhe dt { color: var(--marrom-suave); font-size: .9rem; }
+.detalhe dd { overflow-wrap: anywhere; font-weight: 500; }
+.detalhe .cheio { grid-column: 1 / -1; }
+.detalhe .cheio dd { white-space: pre-line; max-width: 65ch; font-weight: 400; }
+.vazio { padding: 3rem 0; color: var(--marrom-suave); font-size: 1.1rem; }
+
+@media (max-width: 860px) {
+  .linha { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; }
+  .linha > :nth-child(1) { grid-column: 1 / -1; }
+  .linha > :nth-child(2), .linha > :nth-child(3) { grid-column: 1 / -1; }
+  .linha > :nth-child(4) { align-self: center; }
+  .troca { width: 100%; }
+  .troca button { flex: 1 1 auto; padding-inline: .75rem; }
+}
+</style>
+</head>
+<body>
+
+<main class="login" id="login" hidden>
+  <img src="/img/logo-tsn.svg" width="1356" height="936" alt="Agência TSN">
+  <form id="formLogin">
+    <h1>Candidaturas</h1>
+    <label for="senha">Senha</label>
+    <input class="entrada" id="senha" type="password" autocomplete="current-password" required aria-describedby="erroLogin">
+    <p class="erro" id="erroLogin" role="alert"></p>
+    <button id="entrar">Entrar</button>
+  </form>
+</main>
+
+<div id="painel" hidden>
+  <header class="topo"><div class="largura">
+    <img src="/img/logo-tsn.svg" width="1356" height="936" alt="Agência TSN">
+    <button class="botao" id="atualizar">Atualizar</button>
+    <button class="botao" id="sair">Sair</button>
+  </div></header>
+  <main class="largura">
+    <div class="cabeca">
+      <h1>Analista de Marketing</h1>
+      <p id="resumo" role="status"></p>
+    </div>
+    <p class="erro" id="erroPainel" role="alert"></p>
+    <div class="filtros">
+      <input class="entrada" id="busca" type="search" placeholder="Nome, e-mail, cidade ou área" aria-label="Buscar candidaturas">
+      <div class="troca" role="group" aria-label="Filtrar">
+        <button id="fTodos" aria-pressed="true">Todos</button>
+        <button id="fAtendem" aria-pressed="false">Atendem aos requisitos</button>
+      </div>
+    </div>
+    <ul class="lista" id="lista"></ul>
+    <p class="vazio" id="vazio" hidden></p>
+  </main>
+</div>
+
+<script>
+const API = '/api/painel';
+const $ = id => document.getElementById(id);
+let candidaturas = [], total = 0, soAtendem = false;
+
+// Requisitos da vaga, conforme o que a pessoa respondeu.
+const atende = c => c.formacao === 'Completo' && c.atuacao !== 'Ainda não trabalhei';
+
+const el = (tag, classe, texto) => {
+  const n = document.createElement(tag);
+  if (classe) n.className = classe;
+  if (texto != null) n.textContent = texto;
+  return n;
+};
+function link(href, texto) {
+  const a = el('a', '', texto);
+  a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  return a;
+}
+// Os links vêm do candidato: só http e https viram link clicável.
+function linkExterno(valor) {
+  try {
+    return link(new URL(/^https?:\/\//i.test(valor) ? valor : 'https://' + valor).href, valor);
+  } catch { return document.createTextNode(valor); }
+}
+const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const telefone = t => t.replace(/^(\d{2})(\d+)(\d{4})$/, '($1) $2-$3');
+const data = d => new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+function item(c) {
+  const li = el('li'), linha = el('div', 'linha');
+
+  const quem = el('div'), nome = el('button', 'nome', c.nome);
+  nome.type = 'button';
+  nome.setAttribute('aria-expanded', 'false');
+  quem.append(nome, el('div', 'sub', c.cidade));
+
+  const formacao = el('div', '', 'Publicidade: ' + c.formacao.toLowerCase());
+  if (atende(c)) formacao.append(el('br'), el('span', 'selo', 'Atende aos requisitos'));
+  const atuacao = el('div', '', c.atuacao);
+  atuacao.append(el('div', 'sub', c.experiencia));
+
+  const cv = link(`${API}?cv=${encodeURIComponent(c.id)}`, 'Ver currículo');
+  cv.className = 'botao';
+  cv.setAttribute('aria-label', 'Ver currículo de ' + c.nome);
+  linha.append(quem, formacao, atuacao, el('div', 'sub data', data(c.criado_em)), cv);
+
+  const detalhe = el('dl', 'detalhe');
+  detalhe.hidden = true;
+  const campo = (rotulo, conteudo, cheio) => {
+    const d = el('div', cheio ? 'cheio' : ''), dd = el('dd');
+    dd.append(conteudo);
+    d.append(el('dt', '', rotulo), dd);
+    detalhe.append(d);
+  };
+  campo('WhatsApp', link('https://wa.me/55' + c.telefone, telefone(c.telefone)));
+  campo('E-mail', link('mailto:' + encodeURIComponent(c.email), c.email));
+  if (c.linkedin) campo('LinkedIn', linkExterno(c.linkedin));
+  if (c.portfolio) campo('Portfólio', linkExterno(c.portfolio));
+  campo('Manda bem em', c.areas.join(', '));
+  campo('Arquivo', c.cv_nome);
+  if (c.mensagem) campo('Resultado de que se orgulha', c.mensagem, true);
+
+  nome.addEventListener('click', () => {
+    detalhe.hidden = !detalhe.hidden;
+    nome.setAttribute('aria-expanded', !detalhe.hidden);
+  });
+  li.append(linha, detalhe);
+  return li;
+}
+
+function desenhar() {
+  const termo = semAcento($('busca').value.trim());
+  const visiveis = candidaturas.filter(c =>
+    (!soAtendem || atende(c)) &&
+    (!termo || semAcento([c.nome, c.email, c.cidade, ...c.areas].join(' ')).includes(termo)));
+
+  $('lista').replaceChildren(...visiveis.map(item));
+  $('lista').hidden = !visiveis.length;
+  $('vazio').hidden = !!visiveis.length;
+  $('vazio').textContent = candidaturas.length
+    ? 'Ninguém corresponde a esta busca.'
+    : 'Ninguém se candidatou ainda. Quando alguém enviar o formulário, aparece aqui.';
+
+  const n = candidaturas.filter(atende).length;
+  $('resumo').textContent = `${total} ${total === 1 ? 'candidatura' : 'candidaturas'}, ${n} ${n === 1 ? 'atende' : 'atendem'} aos requisitos`
+    + (total > candidaturas.length ? `. Mostrando as ${candidaturas.length} mais recentes.` : '');
+}
+
+function mostrarLogin(msg = '') {
+  candidaturas = []; $('lista').replaceChildren();
+  $('painel').hidden = true;
+  $('login').hidden = false;
+  $('erroLogin').textContent = msg;
+  $('senha').focus();
+}
+
+async function carregar(abertura) {
+  $('erroPainel').textContent = '';
+  $('atualizar').disabled = true;
+  try {
+    const r = await fetch(API);
+    const corpo = await r.json().catch(() => ({}));
+    if (r.status === 401) return mostrarLogin(abertura ? '' : 'Seu acesso expirou. Entre de novo.');
+    if (!r.ok) throw new Error(corpo.erro);
+    ({ candidaturas, total } = corpo);
+    $('login').hidden = true;
+    $('painel').hidden = false;
+    desenhar();
+  } catch (e) {
+    const msg = e instanceof TypeError || !e.message ? 'Não foi possível carregar. Confira sua conexão e tente de novo.' : e.message;
+    if ($('painel').hidden) mostrarLogin(msg); else $('erroPainel').textContent = msg;
+  } finally {
+    $('atualizar').disabled = false;
+  }
+}
+
+$('formLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('erroLogin').textContent = '';
+  $('entrar').disabled = true;
+  try {
+    const r = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senha: $('senha').value }),
+    });
+    if (!r.ok) {
+      const corpo = await r.json().catch(() => ({}));
+      $('erroLogin').textContent = corpo.erro || 'Não foi possível entrar. Tente de novo.';
+      $('senha').select();
+      return;
+    }
+    $('senha').value = '';
+    await carregar();
+  } catch {
+    $('erroLogin').textContent = 'Não foi possível entrar. Confira sua conexão.';
+  } finally {
+    $('entrar').disabled = false;
+  }
+});
+$('sair').addEventListener('click', async () => {
+  try {
+    await fetch(API, { method: 'DELETE' });
+    mostrarLogin();
+  } catch { $('erroPainel').textContent = 'Não foi possível sair. Tente de novo.'; }
+});
+$('atualizar').addEventListener('click', () => carregar());
+$('busca').addEventListener('input', desenhar);
+for (const [id, v] of [['fTodos', false], ['fAtendem', true]]) $(id).addEventListener('click', () => {
+  soAtendem = v;
+  $('fTodos').setAttribute('aria-pressed', !v);
+  $('fAtendem').setAttribute('aria-pressed', v);
+  desenhar();
+});
+
+carregar(true);
+</script>
+</body>
+</html>
