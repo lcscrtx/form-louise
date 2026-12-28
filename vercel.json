@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "crons": [
+    { "path": "/api/manter-ativo", "schedule": "0 3 * * *" },
+    { "path": "/api/manter-ativo", "schedule": "0 9 * * *" },
+    { "path": "/api/manter-ativo", "schedule": "0 15 * * *" },
+    { "path": "/api/manter-ativo", "schedule": "0 21 * * *" }
+  ],
   "headers": [
     {
       "source": "/painel",
